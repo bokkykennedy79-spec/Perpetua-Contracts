@@ -398,10 +398,10 @@ pub fn vested(stream: &Stream, now: u64) -> Result<i128, Error> {
     // validation, and for fuzz/property tests that synthesise extreme values.
     let numerator = stream
         .deposited
-        .checked_mul(consumed as i128)
+        .checked_mul(i128::from(consumed))
         .ok_or(Error::Overflow)?;
     let raw = numerator
-        .checked_div(total_duration as i128)
+        .checked_div(i128::from(total_duration))
         .ok_or(Error::Overflow)?;
 
     // Clamp explicitly rather than trusting the arithmetic. `consumed` is
